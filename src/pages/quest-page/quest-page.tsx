@@ -1,8 +1,15 @@
-import { Link } from 'react-router-dom';
+import { generatePath, Link, useParams } from 'react-router-dom';
 import QuestTags from '../../components/quest-tags/quest-tags';
 import { AppRoute } from '../../const';
+import NotFoundPage from '../not-found-page/not-found-page';
 
 function QuestPage(): JSX.Element {
+  const { id } = useParams<'id'>();
+
+  if (!id) {
+    return <NotFoundPage />;
+  }
+
   return (
     <main className="decorated-page quest-page">
       <div className="decorated-page__decor" aria-hidden="true">
@@ -22,7 +29,7 @@ function QuestPage(): JSX.Element {
           </p>
           <QuestTags minPlayers={3} maxPlayers={5} level='Средний' className='tags--size-l quest-page__tags'/>
           <p className="quest-page__description">В&nbsp;комнате с&nbsp;приглушённым светом несколько человек, незнакомых друг с&nbsp;другом, приходят в&nbsp;себя. Никто не&nbsp;помнит, что произошло прошлым вечером. Руки и&nbsp;ноги связаны, но&nbsp;одному из&nbsp;вас получилось освободиться. На&nbsp;стене висит пугающий таймер и&nbsp;запущен отсчёт 60&nbsp;минут. Сможете&nbsp;ли вы&nbsp;разобраться в&nbsp;стрессовой ситуации, помочь другим, разобраться что произошло и&nbsp;выбраться из&nbsp;комнаты?</p>
-          <Link className="btn btn--accent btn--cta quest-page__btn" to={AppRoute.Booking}>Забронировать</Link>
+          <Link className="btn btn--accent btn--cta quest-page__btn" to={generatePath(AppRoute.Booking, { id })}>Забронировать</Link>
         </div>
       </div>
     </main>

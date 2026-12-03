@@ -7,7 +7,7 @@ function QuestTypeFilter(): JSX.Element {
       <ul className="filter__list">
         {QUEST_TYPES.map((questType) => (
           <li className="filter__item" key={questType.value}>
-            <input type="radio" name="type" id={questType.value} checked />
+            <input type="radio" name="type" id={questType.value} value={questType.value} defaultChecked={questType.value === 'all'} />
             <label className="filter__label" htmlFor={questType.value}>
               <svg className="filter__icon" width={questType.width} height="30" aria-hidden="true">
                 <use xlinkHref={questType.icon}></use>
