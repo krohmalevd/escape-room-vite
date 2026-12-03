@@ -1,15 +1,13 @@
 import classNames from 'classnames';
 
 type QuestTagsProps = {
-  minPlayers: number;
-  maxPlayers: number;
+  players: number | string;
   level: string;
   className?: string;
 };
 
 function QuestTags({
-  minPlayers,
-  maxPlayers,
+  players,
   level,
   className,
 }: QuestTagsProps): JSX.Element {
@@ -19,7 +17,7 @@ function QuestTags({
         <svg width="11" height="14" aria-hidden="true">
           <use xlinkHref="#icon-person" />
         </svg>
-        {minPlayers}–{maxPlayers}&nbsp;чел
+        {players}&nbsp;чел
       </li>
 
       <li className="tags__item">

@@ -27,7 +27,7 @@ function QuestPage(): JSX.Element {
             </span>
             Ужасы
           </p>
-          <QuestTags minPlayers={3} maxPlayers={5} level='Средний' className='tags--size-l quest-page__tags'/>
+          <QuestTags players={'2–5'} level='Средний' className='tags--size-l quest-page__tags'/>
           <p className="quest-page__description">В&nbsp;комнате с&nbsp;приглушённым светом несколько человек, незнакомых друг с&nbsp;другом, приходят в&nbsp;себя. Никто не&nbsp;помнит, что произошло прошлым вечером. Руки и&nbsp;ноги связаны, но&nbsp;одному из&nbsp;вас получилось освободиться. На&nbsp;стене висит пугающий таймер и&nbsp;запущен отсчёт 60&nbsp;минут. Сможете&nbsp;ли вы&nbsp;разобраться в&nbsp;стрессовой ситуации, помочь другим, разобраться что произошло и&nbsp;выбраться из&nbsp;комнаты?</p>
           <Link className="btn btn--accent btn--cta quest-page__btn" to={generatePath(AppRoute.Booking, { id })}>Забронировать</Link>
         </div>

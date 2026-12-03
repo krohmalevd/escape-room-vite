@@ -15,7 +15,7 @@ function QuestCard(): JSX.Element {
         <div className="quest-card__info-wrapper">
           <Link className="quest-card__link" to={generatePath(AppRoute.Quest, { id: '1' })}>Склеп</Link>
         </div>
-        <QuestTags minPlayers={2} maxPlayers={5} level='Сложный' className='quest-card__tags'/>
+        <QuestTags players={'2–5'} level='Сложный' className='quest-card__tags'/>
       </div>
     </div>
   );
