@@ -1,7 +1,7 @@
 import QuestCard from '../quest-card/quest-card';
 
 function QuestList(): JSX.Element {
-  return(
+  return (
     <div className="cards-grid">
       <QuestCard />
     </div>
