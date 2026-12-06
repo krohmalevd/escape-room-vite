@@ -39,3 +39,6 @@ export const QUEST_TYPE_LABELS = {
   [QuestType.Detective]: 'Детектив',
   [QuestType.SciFi]: 'Sci-fi',
 } as const;
+
+export const ALL_QUEST_TYPES = 'all';
+export const ANY_QUEST_LEVEL = 'any';

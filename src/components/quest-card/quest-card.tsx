@@ -12,7 +12,7 @@ type QuestCardProps = {
   players: number | string;
   info?: ReactNode;
   children?: ReactNode;
-}
+};
 
 function QuestCard({
   quest,
@@ -30,7 +30,6 @@ function QuestCard({
           />
           <img
             src={quest.previewImg}
-            srcSet={quest.previewImgWebp}
             width="344"
             height="232"
             alt={quest.title}

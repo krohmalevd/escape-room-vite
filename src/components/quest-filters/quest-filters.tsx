@@ -1,11 +1,43 @@
-import QuestLevelFilter from '../quest-level-filter/quest-level-filter';
-import QuestTypeFilter from '../quest-type-filter/quest-type-filter';
+import {
+  QuestTypeFilterValue,
+  QuestLevelFilterValue,
+} from '../../types/filter';
+import FilterSection from '../filter-section/filter-section';
+import { QUEST_TYPES, QUEST_LEVELS } from './const';
 
-function QuestFilters(): JSX.Element {
+type QuestFiltersProps = {
+  selectedType: QuestTypeFilterValue;
+  selectedLevel: QuestLevelFilterValue;
+  onTypeChange: (value: QuestTypeFilterValue) => void;
+  onLevelChange: (value: QuestLevelFilterValue) => void;
+};
+
+function QuestFilters({
+  selectedType,
+  selectedLevel,
+  onTypeChange,
+  onLevelChange,
+}: QuestFiltersProps): JSX.Element {
   return (
-    <form action="#" method="get" className="filter">
-      <QuestTypeFilter />
-      <QuestLevelFilter />
+    <form
+      className="filter"
+      onSubmit={(evt) => evt.preventDefault()}
+    >
+      <FilterSection
+        title="Тематика"
+        name="type"
+        options={QUEST_TYPES}
+        selectedValue={selectedType}
+        onChange={onTypeChange}
+      />
+
+      <FilterSection
+        title="Сложность"
+        name="level"
+        options={QUEST_LEVELS}
+        selectedValue={selectedLevel}
+        onChange={onLevelChange}
+      />
     </form>
   );
 }
