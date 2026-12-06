@@ -7,3 +7,35 @@ export enum AppRoute {
   MyQuests = '/my-quests',
   NotFound = '*',
 }
+
+export enum APIRoute {
+  Quest = '/quest',
+}
+
+export enum QuestType {
+  Adventures = 'adventures',
+  Horror = 'horror',
+  Mystic = 'mystic',
+  Detective = 'detective',
+  SciFi = 'sci-fi',
+}
+
+export enum QuestLevel {
+  Easy = 'easy',
+  Medium = 'medium',
+  Hard = 'hard',
+}
+
+export const QUEST_LEVEL_LABELS = {
+  [QuestLevel.Easy]: 'Лёгкий',
+  [QuestLevel.Medium]: 'Средний',
+  [QuestLevel.Hard]: 'Сложный',
+} as const;
+
+export const QUEST_TYPE_LABELS = {
+  [QuestType.Adventures]: 'Приключения',
+  [QuestType.Horror]: 'Ужасы',
+  [QuestType.Mystic]: 'Мистика',
+  [QuestType.Detective]: 'Детектив',
+  [QuestType.SciFi]: 'Sci-fi',
+} as const;

@@ -1,7 +1,16 @@
+import { useAppSelector } from '../../hooks/use-redux';
 import QuestFilters from '../../components/quest-filters/quest-filters';
 import QuestList from '../../components/quest-list/quest-list';
+import {
+  getQuests,
+  getIsQuestsLoading,
+  getHasQuestsError,
+} from '../../store/quest-process/selectors';
 
 function MainPage(): JSX.Element {
+  const quests = useAppSelector(getQuests);
+  const isQuestsLoading = useAppSelector(getIsQuestsLoading);
+  const hasQuestsError = useAppSelector(getHasQuestsError);
   return (
     <main className="page-content">
       <div className="container">
@@ -19,7 +28,12 @@ function MainPage(): JSX.Element {
         <h2 className="title visually-hidden">
           Выберите квест
         </h2>
-        <QuestList />
+        {isQuestsLoading && <p>Загрузка квестов...</p>}
+        {hasQuestsError && <p>Не удалось загрузить квесты</p>}
+
+        {!isQuestsLoading && !hasQuestsError && (
+          <QuestList quests={quests} />
+        )}
       </div>
     </main>
   );

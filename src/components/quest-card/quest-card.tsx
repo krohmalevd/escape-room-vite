@@ -1,21 +1,60 @@
 import { generatePath, Link } from 'react-router-dom';
-import { AppRoute } from '../../const';
+import { AppRoute, QUEST_LEVEL_LABELS } from '../../const';
 import QuestTags from '../quest-tags/quest-tags';
+import { Quest } from '../../types/quest';
+import { ReactNode } from 'react';
 
-function QuestCard(): JSX.Element {
+type QuestCardProps = {
+  quest: Pick<
+    Quest,
+    'id' | 'title' | 'previewImg' | 'previewImgWebp' | 'level'
+  >;
+  players: number | string;
+  info?: ReactNode;
+  children?: ReactNode;
+}
+
+function QuestCard({
+  quest,
+  players,
+  info,
+  children,
+}: QuestCardProps): JSX.Element {
   return (
     <div className="quest-card">
       <div className="quest-card__img">
         <picture>
-          <source type="image/webp" srcSet="/img/content/crypt/crypt-size-s.webp, /img/content/crypt/crypt-size-s@2x.webp 2x" />
-          <img src="/img/content/crypt/crypt-size-s.jpg" srcSet="/img/content/crypt/crypt-size-s@2x.jpg 2x" width="344" height="232" alt="Мужчина в клетке в подземелье." />
+          <source
+            type="image/webp"
+            srcSet={quest.previewImgWebp}
+          />
+          <img
+            src={quest.previewImg}
+            srcSet={quest.previewImgWebp}
+            width="344"
+            height="232"
+            alt={quest.title}
+          />
         </picture>
       </div>
       <div className="quest-card__content">
         <div className="quest-card__info-wrapper">
-          <Link className="quest-card__link" to={generatePath(AppRoute.Quest, { id: '1' })}>Склеп</Link>
+          <Link
+            className="quest-card__link"
+            to={generatePath(AppRoute.Quest, { id: quest.id })}
+          >
+            {quest.title}
+          </Link>
+
+          {info}
         </div>
-        <QuestTags players={'2–5'} level='Сложный' className='quest-card__tags'/>
+        <QuestTags
+          players={players}
+          level={QUEST_LEVEL_LABELS[quest.level]}
+          className='quest-card__tags'
+        />
+
+        {children}
       </div>
     </div>
   );
