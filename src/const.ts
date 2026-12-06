@@ -10,6 +10,15 @@ export enum AppRoute {
 
 export enum APIRoute {
   Quest = '/quest',
+  QuestDetails = '/quest/:id',
+}
+
+export enum RequestStatus {
+  Idle = 'idle',
+  Loading = 'loading',
+  Success = 'success',
+  Error = 'error',
+  NotFound = 'not-found',
 }
 
 export enum QuestType {

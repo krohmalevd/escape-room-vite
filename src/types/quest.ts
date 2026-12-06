@@ -9,3 +9,9 @@ export type Quest = {
   type: QuestType;
   peopleMinMax: [number, number];
 };
+
+export type QuestDetails = Quest & {
+  description: string;
+  coverImg: string;
+  coverImgWebp: string;
+};
