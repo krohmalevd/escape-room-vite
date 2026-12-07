@@ -12,54 +12,15 @@ import { createReservationAction } from '../../store/api-actions';
 import BookingTimeSlots from '../booking-time-slots/booking-time-slots';
 import {
   NameLength,
-  PHONE_PATTERN,
-  PHONE_NUMBER_LENGTH,
+  PHONE_PATTERN
 } from './const';
+import { formatPhone } from '../../utils/format-phone';
+import AgreementCheckbox from '../agreement-checkbox/agreement-checkbox';
 
 type BookingFormProps = {
   quest: QuestDetails;
   place: BookingPlace;
 };
-
-function formatPhone(value: string): string {
-  let digits = value.replace(/\D/g, '');
-
-  if (!digits) {
-    return '';
-  }
-
-  if (
-    value.startsWith('+7') ||
-    digits === '7' ||
-    digits === '8' ||
-    (digits.length > PHONE_NUMBER_LENGTH &&
-      (digits.startsWith('7') || digits.startsWith('8')))
-  ) {
-    digits = digits.slice(1);
-  }
-
-  digits = digits.slice(0, PHONE_NUMBER_LENGTH);
-
-  let phone = '+7';
-
-  if (digits.length > 0) {
-    phone += ` (${digits.slice(0, 3)}`;
-  }
-
-  if (digits.length > 3) {
-    phone += `) ${digits.slice(3, 6)}`;
-  }
-
-  if (digits.length > 6) {
-    phone += `-${digits.slice(6, 8)}`;
-  }
-
-  if (digits.length > 8) {
-    phone += `-${digits.slice(8, 10)}`;
-  }
-
-  return phone;
-}
 
 function BookingForm({
   quest,
@@ -318,36 +279,13 @@ function BookingForm({
         Забронировать
       </button>
 
-      <label className="custom-checkbox booking-form__checkbox booking-form__checkbox--agreement">
-        <input
-          type="checkbox"
-          id="id-order-agreement"
-          {...register('agreement', {
-            required: 'Необходимо принять соглашение',
-          })}
-        />
-
-        <span className="custom-checkbox__icon">
-          <svg width="20" height="17" aria-hidden="true">
-            <use xlinkHref="#icon-tick" />
-          </svg>
-        </span>
-
-        <span className="custom-checkbox__label">
-          Я&nbsp;согласен с&nbsp;
-          <a
-            className="link link--active-silver link--underlined"
-            href="#"
-          >
-            правилами обработки персональных данных
-          </a>
-          &nbsp;и пользовательским соглашением
-        </span>
-      </label>
-
-      {errors.agreement && (
-        <p role="alert">{errors.agreement.message}</p>
-      )}
+      <AgreementCheckbox
+        className="booking-form__checkbox booking-form__checkbox--agreement"
+        registration={register('agreement', {
+          required: 'Необходимо принять соглашение',
+        })}
+        error={errors.agreement?.message}
+      />
     </form>
   );
 }

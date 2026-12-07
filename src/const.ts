@@ -72,3 +72,10 @@ export const QUEST_TYPE_LABELS = {
 
 export const ALL_QUEST_TYPES = 'all';
 export const ANY_QUEST_LEVEL = 'any';
+
+export const PhoneLength = {
+  OperatorCode: 3,
+  FirstGroup: 6,
+  SecondGroup: 8,
+  FullNumber: 10,
+} as const;

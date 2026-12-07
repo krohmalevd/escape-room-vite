@@ -8,6 +8,8 @@ import {
   PASSWORD_DIGIT_PATTERN,
   PasswordLength,
 } from './const';
+import AgreementCheckbox from '../agreement-checkbox/agreement-checkbox';
+
 
 type LoginFormData = AuthData & {
   agreement: boolean;
@@ -115,36 +117,14 @@ function LoginForm(): JSX.Element {
         </button>
       </div>
 
-      <label className="custom-checkbox login-form__checkbox">
-        <input
-          type="checkbox"
-          id="id-order-agreement"
-          {...register('agreement', {
-            required: 'Необходимо принять соглашение',
-          })}
-        />
+      <AgreementCheckbox
+        className="login-form__checkbox"
+        registration={register('agreement', {
+          required: 'Необходимо принять соглашение',
+        })}
+        error={errors.agreement?.message}
+      />
 
-        <span className="custom-checkbox__icon">
-          <svg width="20" height="17" aria-hidden="true">
-            <use xlinkHref="#icon-tick" />
-          </svg>
-        </span>
-
-        <span className="custom-checkbox__label">
-          Я&nbsp;согласен с&nbsp;
-          <a
-            className="link link--active-silver link--underlined"
-            href="#"
-          >
-            правилами обработки персональных данных
-          </a>
-          &nbsp;и пользовательским соглашением
-        </span>
-      </label>
-
-      {errors.agreement && (
-        <p role="alert">{errors.agreement.message}</p>
-      )}
     </form>
   );
 }

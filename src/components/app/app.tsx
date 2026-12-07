@@ -1,4 +1,3 @@
-import { HelmetProvider } from 'react-helmet-async';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AppRoute } from '../../const';
 import Layout from '../layout/layout';
@@ -13,44 +12,42 @@ import PrivateRoute from '../private-route/private-route';
 
 function App(): JSX.Element {
   return (
-    <HelmetProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<Layout />}>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route
+            path={AppRoute.Root}
+            element={<MainPage />}
+          />
+          <Route
+            path={AppRoute.Quest}
+            element={<QuestPage />}
+          />
+          <Route
+            path={AppRoute.Contacts}
+            element={<ContactsPage />}
+          />
+          <Route
+            path={AppRoute.Login}
+            element={<LoginPage />}
+          />
+          <Route element={<PrivateRoute />}>
             <Route
-              path={AppRoute.Root}
-              element={<MainPage />}
+              path={AppRoute.Booking}
+              element={<BookingPage />}
             />
             <Route
-              path={AppRoute.Quest}
-              element={<QuestPage />}
-            />
-            <Route
-              path={AppRoute.Contacts}
-              element={<ContactsPage />}
-            />
-            <Route
-              path={AppRoute.Login}
-              element={<LoginPage />}
-            />
-            <Route element={<PrivateRoute />}>
-              <Route
-                path={AppRoute.Booking}
-                element={<BookingPage />}
-              />
-              <Route
-                path={AppRoute.MyQuests}
-                element={<MyQuestsPage />}
-              />
-            </Route>
-            <Route
-              path={AppRoute.NotFound}
-              element={<NotFoundPage />}
+              path={AppRoute.MyQuests}
+              element={<MyQuestsPage />}
             />
           </Route>
-        </Routes>
-      </BrowserRouter>
-    </HelmetProvider>
+          <Route
+            path={AppRoute.NotFound}
+            element={<NotFoundPage />}
+          />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
