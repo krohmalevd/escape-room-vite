@@ -11,6 +11,14 @@ export enum AppRoute {
 export enum APIRoute {
   Quest = '/quest',
   QuestDetails = '/quest/:id',
+  Login = '/login',
+  Logout = '/logout',
+}
+
+export enum AuthorizationStatus {
+  Auth = 'AUTH',
+  NoAuth = 'NO_AUTH',
+  Unknown = 'UNKNOWN',
 }
 
 export enum RequestStatus {

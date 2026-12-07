@@ -1,7 +1,29 @@
 import { Link, NavLink } from 'react-router-dom';
-import { AppRoute } from '../../const';
+import { AppRoute, AuthorizationStatus } from '../../const';
+import { useAppDispatch, useAppSelector } from '../../hooks/use-redux';
+import { logoutAction } from '../../store/api-actions';
+import {
+  getAuthorizationStatus,
+  getSessionError,
+  getIsLogoutLoading,
+} from '../../store/user-process/selectors';
 
 function Header(): JSX.Element {
+  const dispatch = useAppDispatch();
+
+  const authorizationStatus =
+    useAppSelector(getAuthorizationStatus);
+
+  const sessionError = useAppSelector(getSessionError);
+  const isLogoutLoading = useAppSelector(getIsLogoutLoading);
+
+  const isAuthorized =
+    authorizationStatus === AuthorizationStatus.Auth;
+
+  function handleLogoutClick() {
+    dispatch(logoutAction());
+  }
+
   return (
     <header className="header">
       <div className="container container--size-l">
@@ -28,16 +50,36 @@ function Header(): JSX.Element {
                 Контакты
               </NavLink>
             </li>
+            {isAuthorized && (
+              <li className="main-nav__item">
+                <NavLink className="link" to={AppRoute.MyQuests}>
+                  Мои бронирования
+                </NavLink>
+              </li>
+            )}
           </ul>
         </nav>
 
         <div className="header__side-nav">
-          <Link
-            className="btn header__side-item header__login-btn"
-            to={AppRoute.Login}
-          >
-            Вход
-          </Link>
+          {authorizationStatus !== AuthorizationStatus.Unknown && (
+            isAuthorized ? (
+              <button
+                className="btn btn--accent header__side-item"
+                type="button"
+                onClick={handleLogoutClick}
+                disabled={isLogoutLoading}
+              >
+                Выйти
+              </button>
+            ) : (
+              <Link
+                className="btn header__side-item header__login-btn"
+                to={AppRoute.Login}
+              >
+                Вход
+              </Link>
+            )
+          )}
 
           <a
             className="link header__side-item header__phone-link"
@@ -47,6 +89,8 @@ function Header(): JSX.Element {
           </a>
         </div>
       </div>
+
+      {sessionError && <p role="alert">{sessionError}</p>}
     </header>
   );
 }

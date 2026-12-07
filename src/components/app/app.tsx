@@ -9,6 +9,7 @@ import LoginPage from '../../pages/login-page/login-page';
 import BookingPage from '../../pages/booking-page/booking-page';
 import MyQuestsPage from '../../pages/my-quests-page/my-quests-page';
 import NotFoundPage from '../../pages/not-found-page/not-found-page';
+import PrivateRoute from '../private-route/private-route';
 
 function App(): JSX.Element {
   return (
@@ -32,14 +33,16 @@ function App(): JSX.Element {
               path={AppRoute.Login}
               element={<LoginPage />}
             />
-            <Route
-              path={AppRoute.Booking}
-              element={<BookingPage />}
-            />
-            <Route
-              path={AppRoute.MyQuests}
-              element={<MyQuestsPage />}
-            />
+            <Route element={<PrivateRoute />}>
+              <Route
+                path={AppRoute.Booking}
+                element={<BookingPage />}
+              />
+              <Route
+                path={AppRoute.MyQuests}
+                element={<MyQuestsPage />}
+              />
+            </Route>
             <Route
               path={AppRoute.NotFound}
               element={<NotFoundPage />}

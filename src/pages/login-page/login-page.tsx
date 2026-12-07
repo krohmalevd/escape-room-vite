@@ -1,6 +1,35 @@
+import { Navigate, useLocation } from 'react-router-dom';
 import LoginForm from '../../components/login-form/login-form';
+import { AppRoute, AuthorizationStatus } from '../../const';
+import { useAppSelector } from '../../hooks/use-redux';
+import { getAuthorizationStatus } from '../../store/user-process/selectors';
+
+type LoginLocationState = {
+  from?: string;
+};
 
 function LoginPage(): JSX.Element {
+  const authorizationStatus =
+    useAppSelector(getAuthorizationStatus);
+
+  const location = useLocation();
+
+  const locationState =
+    location.state as LoginLocationState | null;
+
+  if (authorizationStatus === AuthorizationStatus.Unknown) {
+    return <p>Проверка авторизации...</p>;
+  }
+
+  if (authorizationStatus === AuthorizationStatus.Auth) {
+    return (
+      <Navigate
+        to={locationState?.from ?? AppRoute.Root}
+        replace
+      />
+    );
+  }
+
   return (
     <main className="decorated-page login">
       <div className="decorated-page__decor" aria-hidden="true">
