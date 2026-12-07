@@ -13,6 +13,9 @@ export enum APIRoute {
   QuestDetails = '/quest/:id',
   Login = '/login',
   Logout = '/logout',
+  Booking = '/quest/:id/booking',
+  Reservation = '/reservation',
+  ReservationDetails = '/reservation/:id',
 }
 
 export enum AuthorizationStatus {
@@ -42,6 +45,16 @@ export enum QuestLevel {
   Medium = 'medium',
   Hard = 'hard',
 }
+
+export enum BookingDate {
+  Today = 'today',
+  Tomorrow = 'tomorrow',
+}
+
+export const BOOKING_DATE_LABELS = {
+  [BookingDate.Today]: 'Сегодня',
+  [BookingDate.Tomorrow]: 'Завтра',
+} as const;
 
 export const QUEST_LEVEL_LABELS = {
   [QuestLevel.Easy]: 'Лёгкий',

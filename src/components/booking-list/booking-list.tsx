@@ -1,9 +1,25 @@
+import { Reservation } from '../../types/booking';
 import BookingCard from '../booking-card/booking-card';
 
-function BookingList(): JSX.Element {
+type BookingListProps = {
+  reservations: Reservation[];
+};
+
+function BookingList({
+  reservations,
+}: BookingListProps): JSX.Element {
+  if (reservations.length === 0) {
+    return <p>У вас пока нет забронированных квестов.</p>;
+  }
+
   return (
     <div className="cards-grid">
-      <BookingCard />
+      {reservations.map((reservation) => (
+        <BookingCard
+          key={reservation.id}
+          reservation={reservation}
+        />
+      ))}
     </div>
   );
 }

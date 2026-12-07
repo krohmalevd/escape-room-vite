@@ -1,26 +1,32 @@
+import { UseFormRegisterReturn } from 'react-hook-form';
+import { BookingDate } from '../../const';
+import { TimeSlot } from '../../types/booking';
+
 type BookingTimeSlotProps = {
-  id: string;
-  time: string;
-  isAvailable: boolean;
+  date: BookingDate;
+  slot: TimeSlot;
+  registration: UseFormRegisterReturn<'slot'>;
 };
 
 function BookingTimeSlot({
-  id,
-  time,
-  isAvailable,
+  date,
+  slot,
+  registration,
 }: BookingTimeSlotProps): JSX.Element {
+  const id = `${date}-${slot.time}`;
+
   return (
     <label className="custom-radio booking-form__date">
       <input
         type="radio"
         id={id}
-        name="date"
         value={id}
-        disabled={!isAvailable}
-        required
+        disabled={!slot.isAvailable}
+        {...registration}
       />
+
       <span className="custom-radio__label">
-        {time}
+        {slot.time}
       </span>
     </label>
   );
